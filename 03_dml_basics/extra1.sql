@@ -1,0 +1,58 @@
+-- SELECT 
+--     p.id,
+--     p.first_name,
+--     p.last_name,
+--     c.infection_type
+-- FROM
+--     people AS p
+-- INNER JOIN involves AS i ON p.id = i.patient_id
+-- INNER JOIN cases as c ON c.id = i.case_id
+-- WHERE 
+--     (c.detection_datetime::time >= Time '00:00:00' AND c.detection_datetime::time <= Time '05:00:00') 
+    
+
+-- SELECT
+--     department,
+--     COUNT(id) AS size
+-- FROM 
+--     people
+-- GROUP BY
+--     department
+-- ORDER BY
+--     size ASC
+
+-- SELECT
+--     id, 
+--     first_name,
+--     last_name,
+--     street
+-- FROM
+--     people
+-- WHERE
+--     first_name LIKE 'M%'
+
+-- SELECT
+--     p.id,
+--     p.first_name,
+--     p.last_name,
+--     c.infection_type,
+--     w.start_date,
+--     w.end_date
+-- FROM
+--     people AS p
+-- INNER JOIN works_on AS w ON p.id = w.doctor_id
+-- INNER JOIN cases AS c ON c.id = w.case_id
+-- WHERE
+--     c.ward = 'Oncology'
+
+-- SELECT
+--     *
+-- FROM 
+--     people AS p
+-- INNER JOIN works_on AS w ON w.doctor_id = p.id
+-- INNER JOIN cases AS c ON c.id = w.case_id
+-- INNER JOIN samples AS s ON s.case_id = c.id
+-- -- WHERE
+-- --     p.rank = 'Senior' AND s.tag LIKE '%blood test%'
+-- ORDER BY
+--     p.id
